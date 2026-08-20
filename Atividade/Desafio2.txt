@@ -1,0 +1,74 @@
+Desafio 2
+ 
+namespace Lista
+
+{
+
+    internal class Program
+
+    {
+
+        static void Main(string[] args)
+
+        {
+
+            List<int> numeros = new List<int>();
+ 
+            Console.Write("Informe um número (zero para sair): ");
+
+            int n = int.Parse(Console.ReadLine());
+ 
+            while (n != 0)
+
+            {
+
+                numeros.Add(n);
+ 
+                Console.Write("Informe um número (zero para sair): ");
+
+                n = int.Parse(Console.ReadLine());
+
+            }
+ 
+            if (numeros.Count > 0)
+
+            {
+
+                int soma = 0;
+
+                int multiplicacao = 1;
+
+                int maior = numeros[0];
+
+                int menor = numeros[0];
+ 
+                foreach (int x in numeros)
+
+                {
+
+                    soma += x;
+
+                    multiplicacao *= x;
+ 
+                    if (x > maior) maior = x;
+
+                    if (x < menor) menor = x;
+
+                }
+ 
+                Console.WriteLine($"\nSoma: {soma}");
+
+                Console.WriteLine($"Multiplicação: {multiplicacao}");
+
+                Console.WriteLine($"Maior: {maior}");
+
+                Console.WriteLine($"Menor: {menor}");
+
+            }
+
+        }
+
+    }
+
+}
+ 
