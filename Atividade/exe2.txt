@@ -1,0 +1,28 @@
+namespace Lista
+{
+    internal class Program    {
+        static void Main(string[] args)
+        {
+            List<double> P1 = new List<double> { 5, 2, 6, 8, 8, 8, 5 };
+            List<double> P2 = new List<double> { 8, 7, 5, 9, 3, 8, 6 };
+
+            double MediaP1 = P1.Sum() / P1.Count;
+            double MediaP2 = P2.Sum() / P2.Count;
+
+            Console.WriteLine($"Média P1: {MediaP1:F2}");
+            Console.WriteLine($"Média P2: {MediaP2:F2}");
+
+            if (MediaP1 > MediaP2)
+            {
+                Console.WriteLine($"A turma foi melhor na prova 1! Média: {MediaP1:F2}.");
+            }
+            else if (MediaP2 > MediaP1)
+            {
+                Console.WriteLine($"A turma foi melhor na prova 2! Média: {MediaP2:F2}.");
+            }
+            else            {
+                Console.WriteLine("A turma teve a mesma média nas duas provas.");
+            }
+        }
+    }
+}

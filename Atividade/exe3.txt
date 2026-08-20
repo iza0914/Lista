@@ -1,0 +1,33 @@
+namespace Lista
+{
+    internal class Program    {
+        static void Main(string[] args)
+        {
+            List<int> L1 = new List<int> { 55, 26, 80, 17, 46, 79, 20, 50 };
+            List<int> L2 = new List<int> { 1, 2, 3, 110, 20, 31, 82, 69 };
+
+            List<int> L3 = new List<int>();
+
+            L3.AddRange(L1);
+            L3.AddRange(L2);
+
+            L3.Sort();
+
+            Console.WriteLine("Lista 3 crescente:");
+
+            foreach (int numero in L3)
+            {
+                Console.WriteLine(numero);
+            }
+
+            L3.Reverse();
+
+            Console.WriteLine("Lista 3 decrescente:");
+
+            foreach (int numero in L3)
+            {
+                Console.WriteLine(numero);
+            }
+        }
+    }
+} 
