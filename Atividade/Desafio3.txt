@@ -1,0 +1,35 @@
+namespace Lista
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<string> palavras = new List<string>();
+ 
+            Console.Write("Informe uma palavra (zero para sair): ");
+            string entrada = Console.ReadLine();
+ 
+            while (entrada != "0")
+            {
+                palavras.Add(entrada);
+ 
+                Console.Write("Informe uma palavra (zero para sair): ");
+                entrada = Console.ReadLine();
+            }
+ 
+            Console.Write("\nInforme a palavra que deseja contar: ");
+            string busca = Console.ReadLine();
+ 
+            int contador = 0;
+            foreach (string palavra in palavras)
+            {
+                if (palavra == busca)
+                {
+                    contador++;
+                }
+            }
+ 
+            Console.WriteLine($"Temos {contador} ocorrências de {busca}.");
+        }
+    }
+}
