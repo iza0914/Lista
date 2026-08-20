@@ -1,0 +1,32 @@
+namespace Lista
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            var pares = new List<int>();
+            var impares = new List<int>();
+
+            Console.WriteLine("Digite números (0 para parar):");
+
+            int n = int.Parse(Console.ReadLine());
+            while (n != 0)
+            {
+                if (n % 2 == 0) pares.Add(n);
+                else impares.Add(n);
+
+                n = int.Parse(Console.ReadLine());
+            }
+
+            pares.Sort();
+            impares.Sort();
+
+            Console.WriteLine($"\nPares: {string.Join(", ", pares)}");
+            Console.WriteLine($"Soma pares: {pares.Sum()}");
+
+            Console.WriteLine($"\nÍmpares: {string.Join(", ", impares)}");
+            Console.WriteLine($"Soma ímpares: {impares.Sum()}");
+
+        }
+    }
+}
