@@ -4,32 +4,32 @@ namespace Lista
     {
         static void Main(string[] args)
         {
-            List<string> palavras = new List<string>();
+            List<string> Palavras = [];
+            Console.WriteLine("--- ENTRADA DE DADOS ---");
 
-            Console.Write("Informe uma palavra (0npara sair): ");
-            string entrada = Console.ReadLine();
-
-            while (entrada != "0")
+            while (true)
             {
-                palavras.Add(entrada);
+                Console.WriteLine("Informe uma palavra (zero para sair):");
+                string entrada = Console.ReadLine().Trim();
 
-                Console.Write("Informe uma palavra (0 para sair): ");
-                entrada = Console.ReadLine();
+                if (entrada == "0")
+                    break;
+
+                Palavras.Add(entrada);
             }
 
-            Console.Write("\nInforme a palavra que deseja contar: ");
-            string busca = Console.ReadLine();
+            Console.WriteLine("Informe a palavra que deseja contar:");
+            string Busca = Console.ReadLine().Trim();
 
-            int contador = 0;
-            foreach (string palavra in palavras)
+            int Contador = 0;
+            foreach (string s in Palavras)
             {
-                if (palavra == busca)
-                {
-                    contador++;
-                }
+                //Ignora maiúculos e minúsculos 
+                if (s.Equals(Busca, StringComparison.OrdinalIgnoreCase)) Contador++;
             }
 
-            Console.WriteLine($"Temos {contador} ocorrências de {busca}.");
+            Console.WriteLine($"A palavra {Busca} aparece {Contador} vezes");
+            Console.ReadKey();
         }
     }
 }

@@ -4,41 +4,51 @@ namespace Lista
     {
         static void Main(string[] args)
         {
-            var pares = new List<int>();
-            var impares = new List<int>();
+            List<int> numeros = new List<int>();
+            List<int> pares = new List<int>();
+            List<int> impares = new List<int>();
 
-            Console.WriteLine("Digite números (0 para parar):");
+            Console.WriteLine("Digite os numeros (0 para parar):");
+            int n = int.Parse(Console.ReadLine());
 
-            while (true)
+            while (n != 0)
             {
+                numeros.Add(n);
+                n = int.Parse(Console.ReadLine());
+            }
 
-                string input = Console.ReadLine();
-
-                if (int.TryParse(input, out int n))
+            for (int i = 0; i < numeros.Count; i++)
+            {
+                if (numeros[i] % 2 == 0)
                 {
-
-                    if (n == 0) break;
-
-
-                    if (n % 2 == 0)
-                        pares.Add(n);
-                    else
-                        impares.Add(n);
+                    pares.Add(numeros[i]);
                 }
                 else
                 {
-                    Console.WriteLine("Por favor, digite um número inteiro válido.");
+                    impares.Add(numeros[i]);
                 }
             }
 
             pares.Sort();
             impares.Sort();
 
-            Console.WriteLine($"\nPares: {string.Join(", ", pares)}");
-            Console.WriteLine($"Soma pares: {pares.Sum()}");
+            int somaPares = 0;
+            Console.WriteLine("Pares:");
+            for (int i = 0; i < pares.Count; i++)
+            {
+                Console.WriteLine(pares[i]);
+                somaPares = somaPares + pares[i];
+            }
+            Console.WriteLine("Soma dos pares: " + somaPares);
 
-            Console.WriteLine($"\nÍmpares: {string.Join(", ", impares)}");
-            Console.WriteLine($"Soma ímpares: {impares.Sum()}");
+            int somaImpares = 0;
+            Console.WriteLine("Impares:");
+            for (int i = 0; i < impares.Count; i++)
+            {
+                Console.WriteLine(impares[i]);
+                somaImpares = somaImpares + impares[i];
+            }
+            Console.WriteLine("Soma dos impares: " + somaImpares);
         }
     }
 }

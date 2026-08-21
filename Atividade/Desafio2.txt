@@ -1,71 +1,56 @@
 namespace Lista
-
 {
-
     internal class Program
-
     {
-
         static void Main(string[] args)
-
         {
+            List<double> Numeros = [];
 
-            List<int> numeros = new List<int>();
-
-            Console.Write("Informe um número (0 para sair): ");
-
-            int n = int.Parse(Console.ReadLine());
-
-            while (n != 0)
-
+            while (true)
             {
+                Console.WriteLine("Informe o número (0 (zer) para sair)");
 
-                numeros.Add(n);
 
-                Console.Write("Informe um número (0 para sair): ");
-
-                n = int.Parse(Console.ReadLine());
-
-            }
-
-            if (numeros.Count > 0)
-
-            {
-
-                int soma = 0;
-
-                int multiplicacao = 1;
-
-                int maior = numeros[0];
-
-                int menor = numeros[0];
-
-                foreach (int x in numeros)
-
+                if (!double.TryParse(Console.ReadLine(), out double numero))
                 {
+                    Console.WriteLine("Entrada inválida");
 
-                    soma += x;
+                    //utilizando para continuar o laço
 
-                    multiplicacao *= x;
-
-                    if (x > maior) maior = x;
-
-                    if (x < menor) menor = x;
-
+                    continue;
                 }
 
-                Console.WriteLine($"\nSoma: {soma}");
+                if (numero == 0) break;
 
-                Console.WriteLine($"Multiplicação: {multiplicacao}");
-
-                Console.WriteLine($"Maior: {maior}");
-
-                Console.WriteLine($"Menor: {menor}");
+                Numeros.Add(numero);
 
             }
 
+            if (Numeros.Count == 0)
+            {
+                Console.WriteLine("Nenhum número foi informado para realizar os calculos");
+                return;
+            }
+
+            double Soma = Numeros.Sum();
+            double Maior = Numeros.Max();
+            double Menor = Numeros.Min();
+
+            double Multiplicacao = 1;
+            foreach (var n in Numeros)
+            {
+                Multiplicacao *= n;
+            }
+
+            Console.WriteLine("\n-- RESULTADOS ---");
+            Console.WriteLine($"Soma de todos os números: {Soma}");
+            Console.WriteLine($"Multiplicação de todos os números: {Multiplicacao}");
+            Console.WriteLine($"Maior número informado: {Maior}");
+            Console.WriteLine($"Menor número informado: {Menor}");
+
+            Console.WriteLine(string.Join(", ", Numeros));
+
+            Console.ReadKey();
         }
-
     }
-
-} 
+}
