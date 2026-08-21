@@ -9,13 +9,26 @@ namespace Lista
 
             Console.WriteLine("Digite números (0 para parar):");
 
-            int n = int.Parse(Console.ReadLine());
-            while (n != 0)
+            while (true)
             {
-                if (n % 2 == 0) pares.Add(n);
-                else impares.Add(n);
 
-                n = int.Parse(Console.ReadLine());
+                string input = Console.ReadLine();
+
+                if (int.TryParse(input, out int n))
+                {
+
+                    if (n == 0) break;
+
+
+                    if (n % 2 == 0)
+                        pares.Add(n);
+                    else
+                        impares.Add(n);
+                }
+                else
+                {
+                    Console.WriteLine("Por favor, digite um número inteiro válido.");
+                }
             }
 
             pares.Sort();
@@ -26,7 +39,6 @@ namespace Lista
 
             Console.WriteLine($"\nÍmpares: {string.Join(", ", impares)}");
             Console.WriteLine($"Soma ímpares: {impares.Sum()}");
-
         }
     }
 }
