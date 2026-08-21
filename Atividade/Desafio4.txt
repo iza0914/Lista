@@ -1,0 +1,37 @@
+namespace Lista
+    {
+        internal class Program
+        {
+            static void Main(string[] args)
+            {
+                var numerosInformados = new List<int>();
+                var semRepeticao = new List<int>();
+                var repetidos = new List<int>();
+
+                while (true)
+                {
+                    Console.Write("Informe um número ( 0 para sair): ");
+                    if (int.TryParse(Console.ReadLine(), out int n))
+                    {
+                        if (n == 0) break;
+
+                        numerosInformados.Add(n);
+
+                        if (!semRepeticao.Contains(n))
+                        {
+                            semRepeticao.Add(n);
+                        }
+
+                        else if (!repetidos.Contains(n))
+                        {
+                            repetidos.Add(n);
+                        }
+                    }
+                }
+
+                Console.WriteLine($"\nNúmeros informados: [{string.Join(", ", numerosInformados)}]");
+                Console.WriteLine($"Números sem repetição: [{string.Join(", ", semRepeticao)}]");
+                Console.WriteLine($"Somente números que se repetiram: [{string.Join(", ", repetidos)}]");
+            }
+        }
+    }
