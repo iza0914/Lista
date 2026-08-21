@@ -1,0 +1,45 @@
+namespace Lista
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<int> Numeros = [];
+            List<int> SemRepeticao = [];
+            List<int> Repetidos = [];
+
+            Console.WriteLine("--- ENTRADA DE DADOS ---");
+
+            while (true)
+            {
+                Console.WriteLine("Informe um número (zero para sair): ");
+                int numero = int.Parse(Console.ReadLine());
+
+                if (numero == 0) break;
+                Numeros.Add(numero);
+            }
+
+            foreach (int n in Numeros)
+            {
+                if (!SemRepeticao.Contains(n) && !Repetidos.Contains(n))
+                {
+                    SemRepeticao.Add(n);
+                }
+
+                else
+                {
+                    SemRepeticao.Remove(n);
+                    Repetidos.Remove(n);
+                    Repetidos.Add(n);
+                }
+
+            }
+            Console.WriteLine("\n--- Resultados ---");
+            Console.WriteLine($"Lista completa: {string.Join(", ", Numeros)}");
+            Console.WriteLine($"Lista sem repetições (Valores Distintos): {string.Join(", ", SemRepeticao)}");
+            Console.WriteLine($"Lista de números que se repetem: {string.Join(", ", Repetidos)}");
+
+            Console.ReadKey();
+        }
+    }
+}
